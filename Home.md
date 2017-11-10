@@ -1,4 +1,4 @@
 Welcome to the AJNA_MOD wiki!
 
 
-[UserStories](Histórias de Usuário)
+[Histórias de Usuário](UserStories)
