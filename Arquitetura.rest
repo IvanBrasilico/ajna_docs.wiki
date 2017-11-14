@@ -1,10 +1,15 @@
 Pipeline básico
----------------
+===============
+
+.. topic:: Importação
+
 Importação
 ----------
 Serviços(A) - caso possível por senha, token ou certificado digital de Servidor - extraem informações periodicamente de diversos sistemas. Estes ficam originalmente no formato original do Sistema. Caso o Sistema fonte necessite de digitação manual de senha, Usuário(B) iniciará a extração manual.
 
-Obs: Estes sistemas fonte de dados precisarão estar documentados/listados e em rotinas de trabalho (caso B). Um serviço mestre utilizará esta lista de serviços para detectar serviços não funcionando e alertar.
+Obs: Estes sistemas fonte de dados precisarão estar documentados/listados e em rotinas de trabalho (caso B). Um serviço mestre utilizará esta lista de serviços para detectar serviços não funcionando e alertar. Um serviço de log mestre deve permitir acompanhar o histórico de importações, e se há sucesso ou falha.
+
+Esta camada provavelmente será executada por um serviço Celery
 
 Ex.:
 
@@ -16,8 +21,23 @@ Ex.:
 
 * Integração automática com Aniita ou Contágil
 
+.. topic:: Pré-processamento
+
+
 Pré-processamento
 -----------------
 
+Uma segunda camada irá  processar previamente os dados e colocá-los em formato mais amigável para integração com as etapas seguintes. Serão "normalizados" campos, pré-indexadas imagens, descompactados arquivos, checar integridade, etc.
 
-2. 
+Esta camada provavelmente será executada por um segundo serviço Celery
+
+Ex.:
+
+* AJNA fazendo miniatura das imagens e gerando índice destas
+
+* SENTINELA mudando títulos de csvs de diferentes terminais mas que possuem as mesmas informações.
+
+.. topic:: Checagens de segurança
+
+Uma segunda camada irá  processar previamente os dados e colocá-los em formato mais amigável para integração com as etapas seguintes.
+
