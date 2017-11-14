@@ -1,7 +1,8 @@
 
 Pipeline básico
 ===============
-.. contents:: :depth: 2
+.. contents:: Tópicos
+ :depth: 2
 
 .. topic:: Importação
 
