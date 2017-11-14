@@ -17,27 +17,51 @@ Ex.:
 
 * img_aq capturando imagens conforme disponibilizadas
 
-* Usuário fazendo extração do Siscomex Carga
+* Usuário fazendo extração do Siscomex Carga em interface do data_aq
+
+* Usuário informando nova imagem em interface do img_aq
 
 * Integração automática com Aniita ou Contágil
 
 .. topic:: Pré-processamento
-
 
 Pré-processamento
 -----------------
 
 Uma segunda camada irá  processar previamente os dados e colocá-los em formato mais amigável para integração com as etapas seguintes. Serão "normalizados" campos, pré-indexadas imagens, descompactados arquivos, checar integridade, etc.
 
-Esta camada provavelmente será executada por um segundo serviço Celery
+Esta camada provavelmente será executada por um segundo serviço Celery. Serão utilizadas bases/funcões de outros módulos, mas serão executados por este módulo.
+
+Este módulo não tem interface de usuário. Todas as ações configuráveis são pré-programadas no SENTINELA ou no CHAKRA. Algumas ações serão "hard-coded".
 
 Ex.:
 
-* AJNA fazendo miniatura das imagens e gerando índice destas
+* CHAKRA fazendo miniatura das imagens e gerando índice destas
 
 * SENTINELA mudando títulos de csvs de diferentes terminais mas que possuem as mesmas informações.
 
 .. topic:: Checagens de segurança
 
-Uma segunda camada irá  processar previamente os dados e colocá-los em formato mais amigável para integração com as etapas seguintes.
 
+Checagens de segurança
+----------------------
+
+Esta camada provavelmente estará integrada na Segunda. Serão feitas análises básicas e emitidos alertas.
+
+
+Exemplo: 
+
+*  Foi gerada nova imagem para contêiner já escaneado? É igual? Data do sistema de controle de escaneamentos bate com a da imagem? 
+
+*  OCR da imagem bate com número do contêiner informado no XML?
+
+*  Foi retificada informação de Sistema já importada?
+
+
+.. topic:: Análises de Risco
+
+
+Análises de Risco
+-----------------
+
+Poderão ser automáticas ou manuais
