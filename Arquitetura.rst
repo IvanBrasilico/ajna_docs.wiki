@@ -1,10 +1,14 @@
+`Voltar ao Indice <../index.html>`_
 
-Pipeline básico
-===============
+======================
+Arquitetura do Sistema
+======================
+
 .. contents:: Tópicos
  :depth: 2
 
-.. topic:: Importação
+Descrição do 'Pipeline' básico
+==============================
 
 Importação
 ----------
@@ -26,7 +30,6 @@ Ex.:
 
 * Integração automática com Aniita ou Contágil
 
-.. topic:: Pré-processamento
 
 Pré-processamento
 -----------------
@@ -43,7 +46,6 @@ Ex.:
 
 * SENTINELA mudando títulos de csvs de diferentes terminais mas que possuem as mesmas informações.
 
-.. topic:: Checagens de segurança
 
 
 Checagens de segurança
@@ -52,16 +54,15 @@ Checagens de segurança
 Esta camada provavelmente estará integrada na Segunda. Serão feitas análises básicas e emitidos alertas.
 
 
-Exemplo: 
+Exemplo:
 
-*  Foi gerada nova imagem para contêiner já escaneado? É igual? Data do sistema de controle de escaneamentos bate com a da imagem? 
+*  Foi gerada nova imagem para contêiner já escaneado? É igual? Data do sistema de controle de escaneamentos bate com a da imagem?
 
 *  OCR da imagem bate com número do contêiner informado no XML?
 
 *  Foi retificada informação de Sistema já importada?
 
 
-.. topic:: Análises de Risco
 
 
 Análises de Risco
